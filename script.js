@@ -22,18 +22,19 @@ function getHumanChoice() {
 
 // console.log(getHumanChoice());
 
-let humanScore = 0;
-let computerScore = 0;
+// let humanScore = 0;
+// let computerScore = 0;
 
-function playRound(humanChoice, computerChoice) {
+function playRound(humanChoice, computerChoice, humanScore, computerScore) {
     let humanChoiceCI = humanChoice.toLowerCase(); 
+
     if (humanChoiceCI === "rock") {
         if (computerChoice === "rock") {
             return "It's a draw!";
         } else if (computerChoice === "paper") {
             computerScore += 1;
             return "You lose! Paper beats Rock";
-        } else {
+        } else if (computerChoice === "scissors") { /* better than else, because use else accept typos like "roc","pppaer", etc. */
             humanScore += 1;
             return "You win! Rock beats Scissors";
         }
@@ -43,7 +44,7 @@ function playRound(humanChoice, computerChoice) {
             return "You win! Paper beats Rock";
         } else if (computerChoice === "paper") {
             return "It's a draw!";
-        } else {
+        } else if (computerChoice === "scissors") {
             computerScore += 1;
             return "You lose! Scissors beats Paper";
         }
@@ -58,15 +59,29 @@ function playRound(humanChoice, computerChoice) {
             return "It's a draw!";
         }
     }
-}
-
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-console.log(playRound(humanSelection, computerSelection));
-console.log(humanSelection);
-console.log(computerSelection);
-
-function playGame() {
     
 }
+
+// const humanSelection = getHumanChoice();
+// const computerSelection = getComputerChoice();
+
+// console.log(playRound(humanSelection, computerSelection));
+// console.log(humanSelection);
+// console.log(computerSelection);
+
+function playGame() {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    let humanScore = 0;
+    let computerScore = 0;
+
+    for (let i=1; i<=5; i++) {
+        console.log(playRound(humanSelection, computerSelection, humanScore, computerScore));
+        console.log(humanSelection);
+        console.log(computerSelection);
+        console.log(humanScore);
+        console.log(computerScore);
+    }
+}
+
+console.log(playGame());
