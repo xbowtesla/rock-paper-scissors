@@ -1,77 +1,72 @@
-console.log("Hello World");
-
 function getComputerChoice() {
-    let number = Math.floor(Math.random() * 3 + 1); // 0-1 becomes 0-3; 0 1 2 3; having 3 segments, each for rock, paper, and scissors
-    
-    if (number === 1) { 
+    let number = Math.floor(Math.random() * 3); 
+    // 0-1 becomes 0-3; 0 1 2 3; having 3 segments, where each gets floored to 0 1 2 for rock, paper, scissors
+                                                
+    if (number === 0) { 
         return "rock";
-    } else if (number === 2) { 
+    } else if (number === 1) { 
         return "paper";
     } else { 
         return "scissors";
     }
 }
 
-function getHumanChoice() {
-    let human_choice = prompt("rock, paper, or scissors?");
-    return human_choice;
-}
+let rockBtn = document.querySelector("#rock");
+let paperBtn = document.querySelector("#paper");
+let scissorsBtn = document.querySelector("#scissors");
 
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
+let result = document.querySelector("#result");
 
+let human = document.querySelector("#human");
+let computer = document.querySelector("#computer");
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playGame(playerSelection) {
     function playRound() {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        let humanChoiceCI = humanSelection.toLowerCase();
-        let computerChoice = computerSelection;
+        let humanChoice = playerSelection;
+        let computerChoice = getComputerChoice();
 
-        if (humanChoiceCI === "rock") {
+        if (humanChoice === "rock") {
             if (computerChoice === "rock") {
-                humanScore += 1;
-                computerScore += 1;
-                return "It's a draw!";
+                result.textContent = "It's a draw! Both played Rock";
             } else if (computerChoice === "paper") {
                 computerScore += 1;
-                return "You lose! Paper beats Rock";
-            } else if (computerChoice === "scissors") { // better than else, because use else accept typos like "roc","pppaer", etc. 
+                result.textContent = "You lose! Paper beats Rock";
+            } else { 
                 humanScore += 1;
-                return "You win! Rock beats Scissors";
+                result.textContent = "You win! Rock beats Scissors";
             }
-        } else if (humanChoiceCI === "paper") {
+        } else if (humanChoice === "paper") {
             if (computerChoice === "rock") {
                 humanScore += 1;
-                return "You win! Paper beats Rock";
+                result.textContent = "You win! Paper beats Rock";
             } else if (computerChoice === "paper") {
-                humanScore += 1;
+                result.textContent = "It's a draw! Both played Paper";
+            } else {
                 computerScore += 1;
-                return "It's a draw!";
-            } else if (computerChoice === "scissors") {
-                computerScore += 1;
-                return "You lose! Scissors beats Paper";
+                result.textContent = "You lose! Scissors beats Paper";
             }
-        } else if (humanChoiceCI === "scissors") { // better than else
+        } else { 
             if (computerChoice === "rock") {
                 computerScore += 1;
-                return "You lose! Rock beats Scissors";
+                result.textContent = "You lose! Rock beats Scissors";
             } else if (computerChoice === "paper") {
                 humanScore += 1;
-                return "You win! Scissors beats Paper";
-            } else if (computerChoice === "scissors") {
-                humanScore += 1;
-                computerScore += 1; 
-                return "It's a draw!";
+                result.textContent = "You win! Scissors beats Paper";
+            } else {
+                result.textContent = "It's a draw! Both played Scissors";
             }
         } 
+
+        
     }
-    
-    for (let i=1; i<=5; i++) {
-            console.log(playRound());
-            console.log(humanScore);
-            console.log(computerScore);
-    }
-    
+    playRound();
+    human.textContent = `human: ${humanScore}`;
+    computer.textContent = `computer: ${computerScore}`;
 }
 
-console.log(playGame());
+rockBtn.addEventListener("click", () => playGame("rock"));
+paperBtn.addEventListener("click", () => playGame("paper"));
+scissorsBtn.addEventListener("click", () => playGame("scissors"));
