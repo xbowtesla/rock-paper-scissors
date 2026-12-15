@@ -22,12 +22,12 @@ let computer = document.querySelector("#computer");
 
 let humanScore = 0;
 let computerScore = 0;
+let playCount = 0;
 
 function playGame(playerSelection) {
-    function playRound() {
-        let humanChoice = playerSelection;
+    let humanChoice = playerSelection;
         let computerChoice = getComputerChoice();
-
+    function playRound() {
         if (humanChoice === "rock") {
             if (computerChoice === "rock") {
                 result.textContent = "It's a draw! Both played Rock";
@@ -65,7 +65,46 @@ function playGame(playerSelection) {
     playRound();
     human.textContent = `human: ${humanScore}`;
     computer.textContent = `computer: ${computerScore}`;
-}
+
+    let humanimg = document.querySelector("#humanimg");
+    let compimg = document.querySelector("#compimg");
+
+    if (humanChoice === "rock") {
+        humanimg.src = "./rps images/therock.jpeg";
+        humanimg.alt = "Rock";
+    } else if (humanChoice === "paper") {
+        humanimg.src = "./rps images/crumpledpaper.jpeg" 
+        humanimg.alt = "Paper";
+    } else {
+        humanimg.src = "./rps images/bigscissors.jpeg"
+        humanimg.alt = "Scissors";
+    } 
+
+    if (computerChoice === "rock") {
+        compimg.src = "./rps images/therock.jpeg";
+        compimg.alt = "Rock";
+    } else if (computerChoice === "paper") {
+        compimg.src = "./rps images/crumpledpaper.jpeg" 
+        compimg.alt = "Paper";
+    } else {
+        compimg.src = "./rps images/bigscissors.jpeg"
+        compimg.alt = "Scissors";
+    } 
+
+    let winnerText = document.createElement("p");
+    if (humanScore > computerScore) {
+        winnerText.textContent = "You win the set of 5!";
+    } else if (humanScore < computerScore) {
+        winnerText.textContent = "Computer wins the set of 5!";
+    } else { 
+        winnerText.textContent = "The set of 5 ends in a draw!";
+    }
+
+    playCount += 1;
+    if (playCount % 5 === 0) {
+        result.appendChild(winnerText);
+    }
+}   
 
 rockBtn.addEventListener("click", () => playGame("rock"));
 paperBtn.addEventListener("click", () => playGame("paper"));
